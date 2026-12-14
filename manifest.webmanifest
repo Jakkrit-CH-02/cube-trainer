@@ -1,0 +1,17 @@
+{
+  "name": "ฝึกรูบิค CFOP",
+  "short_name": "ฝึกรูบิค",
+  "description": "ฝึกท่าหมุน F2L OLL PLL สำหรับรูบิค 3×3 และ 4×4 พร้อมภาพเคลื่อนไหว 3 มิติ",
+  "lang": "th",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#08090b",
+  "theme_color": "#08090b",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
