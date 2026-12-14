@@ -4075,7 +4075,7 @@ const E = Engine;
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const PAL = {
-  sl: { Y: '#ffd600', W: '#f5f5f0', G: '#1fb34a', B: '#1466e6', O: '#ff7d1a', R: '#ef3b2c', X: '#575b63' },
+  sl: { Y: '#ffd400', W: '#f8f8f8', G: '#00b140', B: '#0a55e6', O: '#ff7000', R: '#c80f1d', X: '#32353c' },
   st: { Y: '#ffd500', W: '#f4f4f4', G: '#00a651', B: '#1352c4', O: '#ff6a00', R: '#c8102e', X: '#50545c' }
 };
 let HEX = PAL.st;
@@ -4309,15 +4309,15 @@ let bodyMat, bodyGeo, stickGeo, pieceGeo, coreMat;
 
 function applyLook() {
   const sl = style === 'sl';
-  renderer.toneMapping = sl ? THREE.ACESFilmicToneMapping : THREE.NoToneMapping;
+  renderer.toneMapping = THREE.NoToneMapping;   // keeps every face colour saturated and distinct
   renderer.toneMappingExposure = sl ? 0.8 : 1;
   scene.environment = sl ? envTex : null;
-  rig.key.intensity = sl ? 1.1 : 1.5;
+  rig.key.intensity = sl ? 1.5 : 1.5;
   rig.key.castShadow = sl;
-  rig.hemi.intensity = sl ? 0.22 : 0.9;
+  rig.hemi.intensity = sl ? 0.8 : 0.9;
   rig.amb.intensity = sl ? 0 : 1.6;
   rig.fill.intensity = sl ? 0 : 0.45;
-  rig.rim.intensity = sl ? 0.7 : 0.5;
+  rig.rim.intensity = sl ? 0.45 : 0.5;
   floor.visible = sl; blob.material.opacity = sl ? 0.55 : 1;
   Object.values(matCache).forEach(m => m.needsUpdate = true);
   [bodyMat, coreMat].forEach(m => m.needsUpdate = true);
